@@ -7,16 +7,26 @@ import {
   Param,
   Delete,
 } from '@nestjs/common';
+
 import { ReservationsService } from './reservations.service';
-import { CreateReservationDto } from './dto/create-reservation.dto';
-import { UpdateReservationDto } from './dto/update-reservation.dto';
+import {
+  UpdateReservationSchema,
+  type UpdateReservationDto,
+} from './dto/update-reservation.dto';
+import {
+  CreateReservationSchema,
+  type CreateReservationDto,
+} from './dto/create-reservation.dto';
 
 @Controller('reservations')
 export class ReservationsController {
   constructor(private readonly reservationsService: ReservationsService) {}
 
   @Post()
-  create(@Body() createReservationDto: CreateReservationDto) {
+  create(
+    @Body({ schema: CreateReservationSchema })
+    createReservationDto: CreateReservationDto,
+  ) {
     return this.reservationsService.create(createReservationDto);
   }
 
@@ -33,7 +43,8 @@ export class ReservationsController {
   @Patch(':id')
   update(
     @Param('id') id: string,
-    @Body() updateReservationDto: UpdateReservationDto,
+    @Body({ schema: UpdateReservationSchema })
+    updateReservationDto: UpdateReservationDto,
   ) {
     return this.reservationsService.update(id, updateReservationDto);
   }

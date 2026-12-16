@@ -1,4 +1,7 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateReservationDto } from './create-reservation.dto';
+import z from 'zod';
 
-export class UpdateReservationDto extends PartialType(CreateReservationDto) {}
+import { CreateReservationSchema } from './create-reservation.dto';
+
+export const UpdateReservationSchema = CreateReservationSchema.partial();
+
+export type UpdateReservationDto = z.infer<typeof UpdateReservationSchema>;
