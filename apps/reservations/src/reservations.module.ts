@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { LoggerModule } from '@app/common';
 
 import { DatabaseModule } from '@app/common';
 
@@ -12,6 +13,7 @@ import {
 
 @Module({
   imports: [
+    LoggerModule,
     DatabaseModule,
     DatabaseModule.forFeature([
       { name: ReservationDocument.name, schema: ReservationSchema },
