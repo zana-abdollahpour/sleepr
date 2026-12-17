@@ -14,6 +14,11 @@ import {
 } from './models/reservation.schema';
 
 const configValidationSchema = z.object({
+  PORT: z.coerce
+    .number()
+    .int('PORT must be an integer')
+    .min(1, 'PORT must be between 1 and 65535')
+    .max(65535, 'PORT must be between 1 and 65535'),
   MONGODB_URI: z.string().trim().min(1),
 });
 
