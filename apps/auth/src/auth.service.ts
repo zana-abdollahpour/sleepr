@@ -1,8 +1,34 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { JwtService } from '@nestjs/jwt';
+import { Response } from 'express';
+
+import { UserDocument } from './models/user.schema';
 
 @Injectable()
 export class AuthService {
-  getHello(): string {
-    return 'Hello World!';
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly jwtService: JwtService,
+  ) {}
+
+  async login(user: UserDocument, response: Response) {
+    const tokenPayload = {
+      userId: user._id.toHexString(),
+    };
+
+    const expiresAt = new Date();
+    expiresAt.setSeconds(
+      expiresAt.getSeconds() + this.configService.get('JWT_EXPIRATION'),
+    );
+
+    const token = await this.jwtService.signAsync(tokenPayload);
+
+    response.cookie('Authentication', token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: true,
+      expires: expiresAt,
+    });
   }
 }
