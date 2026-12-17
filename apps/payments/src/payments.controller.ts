@@ -1,12 +1,14 @@
 import { Controller, Get } from '@nestjs/common';
-import { PaymentsService } from './payments.service';
+import { StripePaymentsService } from './payments.service';
+import { MessagePattern, Payload } from '@nestjs/microservices';
+import { CreateChargeDto } from './dtos/create-charge.dto';
 
 @Controller()
 export class PaymentsController {
-  constructor(private readonly paymentsService: PaymentsService) {}
+  constructor(private readonly paymentsService: StripePaymentsService) {}
 
-  @Get()
-  getHello(): string {
-    return this.paymentsService.getHello();
+  @MessagePattern('create_charge')
+  async createCharge(@Payload() data: CreateChargeDto) {
+    return await this.paymentsService.createCharge(data);
   }
 }
