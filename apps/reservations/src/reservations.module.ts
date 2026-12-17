@@ -1,9 +1,12 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ClientsModule, Transport } from '@nestjs/microservices';
 import z from 'zod';
 
 import { LoggerModule } from '@app/common';
 import { DatabaseModule } from '@app/common';
+import { AUTH_SERVICE } from '@app/common/constants';
+import { portValidationSchema } from '@app/common/validation';
 
 import { ReservationsService } from './reservations.service';
 import { ReservationsController } from './reservations.controller';
@@ -14,11 +17,7 @@ import {
 } from './models/reservation.schema';
 
 const configValidationSchema = z.object({
-  PORT: z.coerce
-    .number()
-    .int('PORT must be an integer')
-    .min(1, 'PORT must be between 1 and 65535')
-    .max(65535, 'PORT must be between 1 and 65535'),
+  HTTP_PORT: portValidationSchema,
   MONGODB_URI: z.string().trim().min(1),
 });
 
@@ -33,6 +32,20 @@ const configValidationSchema = z.object({
       isGlobal: true,
       validationSchema: configValidationSchema,
     }),
+    ClientsModule.registerAsync([
+      {
+        name: AUTH_SERVICE,
+        imports: [ConfigModule],
+        inject: [ConfigService],
+        useFactory: (configService: ConfigService) => ({
+          transport: Transport.TCP,
+          options: {
+            host: configService.get('AUTH_HOST'),
+            port: configService.get('AUTH_PORT'),
+          },
+        }),
+      },
+    ]),
   ],
   controllers: [ReservationsController],
   providers: [ReservationsService, ReservationsRepository],

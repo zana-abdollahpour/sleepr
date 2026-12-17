@@ -3,7 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { Response } from 'express';
 
-import { UserDocument } from './models/user.schema';
+import { UserDocument } from '@app/common/models';
+
 import { TokenPayload } from './interfaces/token-payload.interface';
 
 @Injectable()

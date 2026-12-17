@@ -10,13 +10,11 @@ import { AuthService } from './auth.service';
 import { UsersModule } from './users/users.module';
 import { LocalStrategy } from './strategies/local.strategy';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { portValidationSchema } from '@app/common/validation';
 
 const configValidationSchema = z.object({
-  PORT: z.coerce
-    .number()
-    .int('PORT must be an integer')
-    .min(1, 'PORT must be between 1 and 65535')
-    .max(65535, 'PORT must be between 1 and 65535'),
+  HTTP_PORT: portValidationSchema,
+  TCP_PORT: portValidationSchema,
   MONGODB_URI: z.string().trim().min(1),
   JWT_SECRET: z.string().trim().min(1),
   JWT_EXPIRATION: z.string().trim().min(1),

@@ -6,7 +6,12 @@ import {
   Patch,
   Param,
   Delete,
+  UseGuards,
 } from '@nestjs/common';
+
+import { JwtAuthGuard } from '@app/common';
+import { CurrentUser } from '@app/common/decorators';
+import type { UserDto } from '@app/common/dtos';
 
 import { ReservationsService } from './reservations.service';
 import {
@@ -23,34 +28,43 @@ export class ReservationsController {
   constructor(private readonly reservationsService: ReservationsService) {}
 
   @Post()
-  create(
+  @UseGuards(JwtAuthGuard)
+  async create(
     @Body({ schema: CreateReservationSchema })
     createReservationDto: CreateReservationDto,
+    @CurrentUser() user: UserDto,
   ) {
-    return this.reservationsService.create(createReservationDto);
+    return await this.reservationsService.create(
+      createReservationDto,
+      user._id,
+    );
   }
 
   @Get()
-  findAll() {
-    return this.reservationsService.findAll();
+  @UseGuards(JwtAuthGuard)
+  async findAll() {
+    return await this.reservationsService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.reservationsService.findOne(id);
+  @UseGuards(JwtAuthGuard)
+  async findOne(@Param('id') id: string) {
+    return await this.reservationsService.findOne(id);
   }
 
   @Patch(':id')
-  update(
+  @UseGuards(JwtAuthGuard)
+  async update(
     @Param('id') id: string,
     @Body({ schema: UpdateReservationSchema })
     updateReservationDto: UpdateReservationDto,
   ) {
-    return this.reservationsService.update(id, updateReservationDto);
+    return await this.reservationsService.update(id, updateReservationDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.reservationsService.remove(id);
+  @UseGuards(JwtAuthGuard)
+  async remove(@Param('id') id: string) {
+    return await this.reservationsService.remove(id);
   }
 }

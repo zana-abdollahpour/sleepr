@@ -4,7 +4,7 @@ import { DatabaseModule } from '@app/common';
 
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
-import { UserDocument, UserSchema } from '../models/user.schema';
+import { UserDocument, UserSchema } from '@app/common/models';
 import { UsersRepository } from '../users.repository';
 
 @Module({
