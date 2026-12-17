@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
-import { JwtAuthGuard } from '@app/common';
+import { JwtAuthGuard } from '@app/common/auth';
 import { CurrentUser } from '@app/common/decorators';
 import type { UserDto } from '@app/common/dtos';
 

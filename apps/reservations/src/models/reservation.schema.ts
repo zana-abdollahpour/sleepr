@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
-import { AbstractDocument } from '@app/common';
+import { AbstractDocument } from '@app/common/database';
 
 @Schema({ versionKey: false })
 export class ReservationDocument extends AbstractDocument {

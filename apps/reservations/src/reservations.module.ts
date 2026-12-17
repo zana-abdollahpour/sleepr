@@ -3,8 +3,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import z from 'zod';
 
-import { LoggerModule } from '@app/common';
-import { DatabaseModule } from '@app/common';
+import { LoggerModule } from '@app/common/logger';
+import { DatabaseModule } from '@app/common/database';
 import { AUTH_SERVICE } from '@app/common/constants';
 import { portValidationSchema } from '@app/common/validation';
 
