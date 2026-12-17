@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const CreateUserSchema = z.object({
+export const CreateUserDtoSchema = z.object({
   email: z.email(),
   password: z
     .string()
@@ -11,4 +11,4 @@ export const CreateUserSchema = z.object({
     .regex(/[^A-Za-z0-9]/, 'Password must contain special character'),
 });
 
-export type CreateUserDto = z.infer<typeof CreateUserSchema>;
+export type CreateUserDto = z.infer<typeof CreateUserDtoSchema>;

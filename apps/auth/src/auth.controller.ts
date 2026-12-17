@@ -17,6 +17,8 @@ export class AuthController {
     @Res({ passthrough: true }) response: Response,
   ) {
     await this.authService.login(user, response);
-    response.send(user); // TODO: remove password from response, add TokenPayload type
+
+    const { password, ...userInfo } = user;
+    response.send(userInfo);
   }
 }

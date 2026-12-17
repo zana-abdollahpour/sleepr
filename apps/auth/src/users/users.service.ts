@@ -1,7 +1,8 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import bcryptjs from 'bcryptjs';
 
-import { CreateUserDto } from './dto/create-user.dto';
+import { CreateUserDto } from './dtos/create-user.dto';
+import { GetUserDto } from './dtos/get-user.dto';
 import { UsersRepository } from '../users.repository';
 
 @Injectable()
@@ -32,5 +33,9 @@ export class UsersService {
     }
 
     return user;
+  }
+
+  async getUser({ _id }: GetUserDto) {
+    return await this.usersRepository.findOne({ _id });
   }
 }
