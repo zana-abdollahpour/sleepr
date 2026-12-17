@@ -1,4 +1,8 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  Injectable,
+  UnauthorizedException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import bcryptjs from 'bcryptjs';
 
 import { CreateUserDto } from './dtos/create-user.dto';
@@ -9,7 +13,19 @@ import { UsersRepository } from '../users.repository';
 export class UsersService {
   constructor(private readonly usersRepository: UsersRepository) {}
 
+  private async validateUniqueEmail(email: string) {
+    try {
+      await this.usersRepository.findOne({ email });
+    } catch (err) {
+      return true;
+    }
+
+    throw new UnprocessableEntityException('This email already exists');
+  }
+
   async create(createUserDto: CreateUserDto) {
+    await this.validateUniqueEmail(createUserDto.email);
+
     const salt = await bcryptjs.genSalt();
     const hashedPassword = await bcryptjs.hash(createUserDto.password, salt);
 
