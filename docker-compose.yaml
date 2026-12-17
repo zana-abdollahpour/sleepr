@@ -6,6 +6,8 @@ services:
       target: development
     command: pnpm run start:dev reservations
     ports: -"3000:3000"
+    env_file:
+      - ./apps/reservations/.env
     volumes:
       - .:/usr/src/app
   auth:
@@ -15,6 +17,8 @@ services:
       target: development
       command: pnpm run start:dev auth
       ports: -"3001:3001"
+      env_file:
+        - ./apps/auth/.env
       volumes:
         - .:/usr/src/app
   mongo:
