@@ -5,6 +5,6 @@
     "rootDir": "../..",
     "outDir": "../../dist/apps/reservations"
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "../../libs/common/src/dtos/card.dto.ts"],
   "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
 }

@@ -5,6 +5,6 @@
     "rootDir": "../..",
     "outDir": "../../dist/apps/payments"
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "../../libs/common/src/dtos/create-charge.dto.ts"],
   "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
 }
