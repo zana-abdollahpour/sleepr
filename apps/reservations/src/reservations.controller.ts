@@ -34,10 +34,7 @@ export class ReservationsController {
     createReservationDto: CreateReservationDto,
     @CurrentUser() user: UserDto,
   ) {
-    return await this.reservationsService.create(
-      createReservationDto,
-      user._id,
-    );
+    return await this.reservationsService.create(createReservationDto, user);
   }
 
   @Get()

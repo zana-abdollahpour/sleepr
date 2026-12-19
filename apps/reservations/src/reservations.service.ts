@@ -1,12 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
+import { map } from 'rxjs';
 
+import { UserDto } from '@app/common/dtos';
 import { PAYMENTS_SERVICE } from '@app/common/constants';
 
 import { CreateReservationDto } from './dto/create-reservation.dto';
 import { UpdateReservationDto } from './dto/update-reservation.dto';
 import { ReservationsRepository } from './reservations.repository';
-import { map } from 'rxjs';
 
 @Injectable()
 export class ReservationsService {
@@ -15,15 +16,18 @@ export class ReservationsService {
     @Inject(PAYMENTS_SERVICE) private readonly paymentsService: ClientProxy,
   ) {}
 
-  async create(createReservationDto: CreateReservationDto, userId: string) {
+  async create(createReservationDto: CreateReservationDto, user: UserDto) {
     return this.paymentsService
-      .send('create_charge', createReservationDto.charge)
+      .send('create_charge', {
+        ...createReservationDto.charge,
+        email: user.email,
+      })
       .pipe(
         map(async (res) => {
           return this.reservationsRepository.create({
             ...createReservationDto,
             invoiceId: res.id,
-            userId: userId,
+            userId: user._id,
             timestamp: new Date(),
           });
         }),

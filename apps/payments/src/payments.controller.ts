@@ -3,9 +3,10 @@ import {
   StandardSchemaValidationPipe,
   UsePipes,
 } from '@nestjs/common';
-import { StripePaymentsService } from './payments.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
-import type { CreateChargeDto } from '@app/common/dtos/create-charge.dto';
+
+import { StripePaymentsService } from './payments.service';
+import type { PaymentsCreateChargeDto } from './dtos/payments-create-charge.dto';
 
 @Controller()
 export class PaymentsController {
@@ -13,7 +14,7 @@ export class PaymentsController {
 
   @MessagePattern('create_charge')
   @UsePipes(new StandardSchemaValidationPipe())
-  async createCharge(@Payload() data: CreateChargeDto) {
+  async createCharge(@Payload() data: PaymentsCreateChargeDto) {
     return await this.paymentsService.createCharge(data);
   }
 }
