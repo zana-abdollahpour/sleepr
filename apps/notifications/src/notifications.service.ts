@@ -1,10 +1,17 @@
 import { Injectable } from '@nestjs/common';
+import { Mailer } from '@nestjs/mail';
 
 import { NotifyEmailDto } from './dtos/notify-email.dto';
+import { EmailNotification } from './email/email.notification';
 
 @Injectable()
 export class NotificationsService {
-  async notifyEmail({ email }: NotifyEmailDto) {
-    console.log(email); //TODO: send email
+  constructor(private readonly mailer: Mailer) {}
+
+  async notifyEmail({ email, text }: NotifyEmailDto) {
+    await this.mailer.send(EmailNotification, {
+      to: email,
+      data: { email, text },
+    });
   }
 }

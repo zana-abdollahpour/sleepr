@@ -34,7 +34,10 @@ export class StripePaymentsService {
       currency: 'usd',
     });
 
-    this.notificationService.emit('notify_email', { email });
+    this.notificationService.emit('notify_email', {
+      email,
+      text: `Your payment of ${amount * 100} has completed successfully.`,
+    });
 
     return paymentIntent;
   }
