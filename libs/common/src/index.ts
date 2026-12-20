@@ -1,4 +1,5 @@
 export * as auth from './auth';
+export * as health from './health';
 export * as logger from './logger';
 export * as database from './database';
 

@@ -4,6 +4,7 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 import z from 'zod';
 
 import { LoggerModule } from '@app/common/logger';
+import { HealthModule } from '@app/common/health';
 import { DatabaseModule } from '@app/common/database';
 import { AUTH_SERVICE, PAYMENTS_SERVICE } from '@app/common/constants';
 import {
@@ -30,6 +31,7 @@ const configValidationSchema = z.object({
 
 @Module({
   imports: [
+    HealthModule,
     LoggerModule,
     DatabaseModule,
     DatabaseModule.forFeature([

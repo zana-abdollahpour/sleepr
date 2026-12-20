@@ -4,6 +4,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import z from 'zod';
 
 import { LoggerModule } from '@app/common/logger';
+import { HealthModule } from '@app/common/health';
 
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
@@ -22,6 +23,7 @@ const configValidationSchema = z.object({
 
 @Module({
   imports: [
+    HealthModule,
     LoggerModule,
     UsersModule,
     JwtModule.registerAsync({
