@@ -1,0 +1,23 @@
+{
+  "name": "sleepr-e2e",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.5",
+    "@types/tcp-ping": "^0.1.6",
+    "jest": "^30.5.2",
+    "tcp-ping": "^0.1.1",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
