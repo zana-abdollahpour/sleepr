@@ -13,6 +13,8 @@ RUN pnpm ci
 COPY apps/notifications apps/notifications
 COPY libs libs
 
+RUN cd apps/notifications && pnpm install
+
 RUN pnpm run build
 
 FROM node:24.18-alpine AS production

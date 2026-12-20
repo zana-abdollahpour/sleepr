@@ -13,6 +13,8 @@ RUN pnpm ci
 COPY apps/payments apps/payments
 COPY libs libs
 
+RUN cd apps/payments && pnpm install
+
 RUN pnpm run build
 
 FROM node:24.18-alpine AS production

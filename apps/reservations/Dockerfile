@@ -13,6 +13,8 @@ RUN pnpm ci
 COPY apps/reservations apps/reservations
 COPY libs libs
 
+RUN cd apps/reservations && pnpm install
+
 RUN pnpm run build
 
 FROM node:24.18-alpine AS production
