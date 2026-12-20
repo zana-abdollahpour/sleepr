@@ -18,7 +18,10 @@ export class JwtAuthGuard implements CanActivate {
   constructor(@Inject(AUTH_SERVICE) private readonly authClient: ClientProxy) {}
 
   canActivate(context: ExecutionContext): boolean | Observable<boolean> {
-    const jwt = context.switchToHttp().getRequest().cookies?.Authentication;
+    const httpRequest = context.switchToHttp().getRequest();
+    const jwt =
+      httpRequest.cookies?.Authentication ||
+      httpRequest.headers?.authentication;
 
     if (!jwt) {
       return false;

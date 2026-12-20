@@ -18,7 +18,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       jwtFromRequest: ExtractJwt.fromExtractors([
         <TRequest extends Request & { Authentication?: string }>(
           req: TRequest,
-        ) => req?.cookies?.Authentication || req?.Authentication,
+        ) =>
+          req?.cookies?.Authentication ||
+          req?.Authentication ||
+          req?.headers.authentication,
       ]),
     });
   }

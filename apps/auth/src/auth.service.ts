@@ -32,5 +32,7 @@ export class AuthService {
       sameSite: true,
       expires: expiresAt,
     });
+
+    return token;
   }
 }

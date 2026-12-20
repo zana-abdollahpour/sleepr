@@ -19,10 +19,10 @@ export class AuthController {
     @CurrentUser() user: UserDocument,
     @Res({ passthrough: true }) response: Response,
   ) {
-    await this.authService.login(user, response);
+    const jwt = await this.authService.login(user, response);
 
     const { password, ...userInfo } = user;
-    response.send(userInfo);
+    response.send(jwt);
   }
 
   @UseGuards(JwtAuthGuard)
