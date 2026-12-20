@@ -4,12 +4,14 @@ WORKDIR /usr/src/app
 
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
+COPY tsconfig.json tsconfig.json
 
 RUN npm i -g pnpm
 
 RUN pnpm ci
 
-COPY ./ ./
+COPY apps/reservations apps/reservations
+COPY libs libs
 
 RUN pnpm run build
 
