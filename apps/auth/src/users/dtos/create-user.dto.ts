@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { ROLES } from '@app/common/models';
+
 export const CreateUserDtoSchema = z.object({
   email: z.email(),
   password: z
@@ -9,6 +11,7 @@ export const CreateUserDtoSchema = z.object({
     .regex(/[a-z]/, 'Password must contain lowercase letter')
     .regex(/[0-9]/, 'Password must contain number')
     .regex(/[^A-Za-z0-9]/, 'Password must contain special character'),
+  roles: z.array(z.enum(ROLES)).optional(),
 });
 
 export type CreateUserDto = z.infer<typeof CreateUserDtoSchema>;

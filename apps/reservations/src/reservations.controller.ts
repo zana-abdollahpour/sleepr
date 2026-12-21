@@ -11,6 +11,8 @@ import {
 
 import { JwtAuthGuard } from '@app/common/auth';
 import { CurrentUser } from '@app/common/decorators';
+import { AllowedRoles } from '@app/common/decorators';
+import { Role } from '@app/common/models';
 import type { UserDto } from '@app/common/dtos';
 
 import { ReservationsService } from './reservations.service';
@@ -61,6 +63,7 @@ export class ReservationsController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
+  @AllowedRoles(Role.Admin)
   async remove(@Param('id') id: string) {
     return await this.reservationsService.remove(id);
   }
